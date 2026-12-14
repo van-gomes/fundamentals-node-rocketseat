@@ -1,4 +1,5 @@
 import http from 'node:http'
+import { json } from './middlewares/json.js'
 
 // - Criar usuários
 // - Listagem usuários
@@ -25,21 +26,17 @@ const users = []
 const server = http.createServer(async (req, res) => {
   const { method, url } = req
 
-  const buffers = []
+// Middleware responsável por consumir a stream da requisição,
+// reunir os buffers, interpretar o conteúdo JSON e disponibilizar
+// os dados em req.body.
 
-  for await (const chunk of req) {
-    buffers.push(chunk)
-  }
-
-  try {
-    req.body = JSON.parse(Buffer.concat(buffers).toString())
-  } catch {
-    req.body = null
-  }
+// O await garante que esse processamento seja concluído
+// antes da execução das rotas.
+await json(req, res)
 
   if (method === 'GET' && url === '/users') {
     return res
-      .setHeader('Content-type', 'application/json')
+      .writeHead(200)
       .end(JSON.stringify(users))
   }
 
