@@ -1,7 +1,7 @@
 import http from 'node:http'
-import { randomUUID } from 'node:crypto'
-import { Database } from './database.js'
+
 import { json } from './middlewares/json.js'
+import { routes } from './routes.js'
 
 // Funcionalidades da aplicação:
 // - Criar usuários
@@ -22,9 +22,6 @@ import { json } from './middlewares/json.js'
 // GET /users => Listar usuários
 // POST /users => Criar um usuário
 
-// Inicializa a camada de armazenamento e persistência dos dados.
-const database = new Database()
-
 const server = http.createServer(async (req, res) => {
   const { method, url } = req
 
@@ -32,31 +29,18 @@ const server = http.createServer(async (req, res) => {
   // os dados em req.body antes da execução das rotas.
   await json(req, res)
 
-  // GET /users - Recupera os usuários armazenados.
-  if (method === 'GET' && url === '/users') {
-    const users = database.select('users')
-
-    return res.end(JSON.stringify(users))
-  }
-
-  // POST /users - Cadastra um novo usuário.
-  if (method === 'POST' && url === '/users') {
-    const { name, email } = req.body
-
-    const user = {
-      id: randomUUID(),
-      name,
-      email,
-    }
-
-    // Insere o usuário em memória e aciona a persistência em disco.
-    database.insert('users', user)
-
-    return res.writeHead(201).end()
-  }
+  // Localiza a rota correspondente ao método HTTP e à URL.
+  const route = routes.find(route => {
+    return route.method === method && route.path === url
+  })
 
   // Retorna HTTP 404 quando a rota não existe.
-  return res.writeHead(404).end()
+  if (!route) {
+    return res.writeHead(404).end()
+  }
+
+  // Executa o handler responsável pelo processamento da rota.
+  return route.handler(req, res)
 })
 
 server.listen(3333)
