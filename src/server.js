@@ -22,20 +22,17 @@ import { routes } from './routes.js'
 // GET /users => Listar usuários
 // POST /users => Criar um usuário
 
-//
+// Query Parameters: filtros, paginação e parâmetros não obrigatórios.
+// Exemplo: http://localhost:3333/users?userId=1&name=Diego
 
-// Query Parameters: URL Stateful => Filtros, paginação, não-obrigatórios
-// Route Parameters: Identificação de recurso
-// Request Body: Envio de informações de um formulário (HTTPs)
-
-//http://localhost:3333/users?userId=1&name=Diego
-
+// Route Parameters: identificação de um recurso específico.
 // GET http://localhost:3333/users/1
-// DELETE http: //localhost:3333/users/1
+// DELETE http://localhost:3333/users/1
 
+// Request Body: envio de informações no corpo da requisição HTTP.
 // POST http://localhost:3333/users
 
-// Edição e remoção
+// Edição e remoção de usuários.
 
 const server = http.createServer(async (req, res) => {
   const { method, url } = req
@@ -44,18 +41,23 @@ const server = http.createServer(async (req, res) => {
   // os dados em req.body antes da execução das rotas.
   await json(req, res)
 
-  // Localiza a rota correspondente ao método HTTP e à URL.
+  // Localiza a rota utilizando o método HTTP e uma expressão regular.
   const route = routes.find(route => {
-    return route.method === method && route.path === url
+    return route.method === method && route.path.test(url)
   })
 
-  // Retorna HTTP 404 quando a rota não existe.
-  if (!route) {
-    return res.writeHead(404).end()
+  if (route) {
+    // Extrai os parâmetros da URL utilizando a expressão regular da rota.
+    const routeParams = req.url.match(route.path)
+
+    console.log(routeParams)
+
+    // Executa o handler responsável pelo processamento da rota.
+    return route.handler(req, res)
   }
 
-  // Executa o handler responsável pelo processamento da rota.
-  return route.handler(req, res)
+  // Retorna HTTP 404 quando a rota não existe.
+  return res.writeHead(404).end()
 })
 
 server.listen(3333)
