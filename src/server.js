@@ -52,6 +52,8 @@ const server = http.createServer(async (req, res) => {
 
     console.log(routeParams)
 
+    req.params = { ...routeParams.groups }
+
     // Executa o handler responsável pelo processamento da rota.
     return route.handler(req, res)
   }
