@@ -24,9 +24,19 @@ export class Database {
     fs.writeFile(databasePath, JSON.stringify(this.#database))
   }
 
-  // Recupera os registros da tabela ou retorna um array vazio.
-  select(table) {
-    const data = this.#database[table] ?? []
+  // Recupera os registros da tabela, aplicando filtros quando informados.
+  select(table, search) {
+    let data = this.#database[table] ?? []
+
+    if (search) {
+      data = data.filter(row => {
+        // Verifica se pelo menos um dos filtros corresponde ao registro,
+        // desconsiderando diferenças entre maiúsculas e minúsculas.
+        return Object.entries(search).some(([key, value]) => {
+          return row[key].toLowerCase().includes(value.toLowerCase())
+        })
+      })
+    }
 
     return data
   }
@@ -44,6 +54,7 @@ export class Database {
     return data
   }
 
+  // Localiza e substitui um registro pelo ID.
   update(table, id, data) {
     const rowIndex = this.#database[table].findIndex(row => row.id === id)
 
