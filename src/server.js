@@ -1,6 +1,7 @@
 import http from 'node:http'
 
 import { json } from './middlewares/json.js'
+import { extractQueryParams } from './utils/extract-query-params.js'
 import { routes } from './routes.js'
 
 // Funcionalidades da aplicação:
@@ -52,7 +53,10 @@ const server = http.createServer(async (req, res) => {
 
     console.log(routeParams)
 
-    req.params = { ...routeParams.groups }
+    const { query, ...params } = routeParams.groups
+
+    req.params = params
+    req.query = query ? extractQueryParams(query) : {}
 
     // Executa o handler responsável pelo processamento da rota.
     return route.handler(req, res)

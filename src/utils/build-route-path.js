@@ -5,7 +5,7 @@ export function buildRoutePath(path) {
 
   console.log(Array.from(path.matchAll(routeParametersRegex)))
 
-  const pathRegex = new RegExp(`^${paramsWithParams}`)
+  const pathRegex = new RegExp(`^${paramsWithParams}(?<query>\\?(.*))?$`)
 
   return pathRegex
 }
