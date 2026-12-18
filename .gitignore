@@ -2,7 +2,7 @@ node_modules/
 .env
 .env.*
 !.env.example
-tmp/app.db
+db/app.db
 db.json
 dist/
 coverage/
