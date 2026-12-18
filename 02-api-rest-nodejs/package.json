@@ -4,13 +4,16 @@
   "description": "Projeto desenvolvido durante o segundo módulo da formação de Node.js da Rocketseat.",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts"
+    "dev": "tsx watch src/server.ts",
+    "lint": "eslint src --ext .ts --fix"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@rocketseat/eslint-config": "^2.2.2",
     "@types/node": "^26.6.12",
+    "eslint": "^8.57.1",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
