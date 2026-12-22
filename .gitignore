@@ -1,14 +1,8 @@
-node_modules/
-.env
-.env.*
-!.env.example
-db/app.db
-db.json
-dist/
-coverage/
-
 # Arquivos gerados pelo TypeScript no módulo 02
 /02-api-rest-nodejs/src/**/*.js
 /02-api-rest-nodejs/src/**/*.js.map
 /02-api-rest-nodejs/src/**/*.d.ts
 /02-api-rest-nodejs/src/**/*.d.ts.map
+
+# Permitir o versionamento das declarações de tipos personalizadas
+!/02-api-rest-nodejs/src/@types/**/*.d.ts
