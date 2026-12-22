@@ -18,7 +18,7 @@ O projeto tem como objetivo aplicar os fundamentos do desenvolvimento back-end u
 Os requisitos funcionais descrevem as funcionalidades que a aplicação deve disponibilizar ao usuário.
 
 - [x] **RF01 — Criar transação:** o usuário deve poder registrar uma nova transação financeira.
-- [ ] **RF02 — Consultar resumo da conta:** o usuário deve poder obter o saldo resultante de suas transações.
+- [x] **RF02 — Consultar resumo da conta:** o usuário deve poder obter o saldo resultante de suas transações.
 - [x] **RF03 — Listar transações:** o usuário deve poder consultar todas as suas transações registradas.
 - [x] **RF04 — Consultar transação individual:** o usuário deve poder visualizar os detalhes de uma transação específica.
 
