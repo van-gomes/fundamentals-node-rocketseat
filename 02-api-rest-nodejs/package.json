@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "lint": "eslint src --ext .ts --fix",
-    "knex": "tsx ./node_modules/knex/bin/cli.js"
+    "knex": "tsx ./node_modules/knex/bin/cli.js",
+    "test": "vitest"
   },
   "keywords": [],
   "author": "",
@@ -17,7 +18,8 @@
     "eslint": "^8.57.1",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.6",
