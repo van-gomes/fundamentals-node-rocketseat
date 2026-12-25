@@ -1,14 +1,25 @@
-# Arquivos gerados pelo TypeScript no módulo 02
+# Dependencies
+node_modules/
+
+# Database files - Module 02
+/02-api-rest-nodejs/db/*.db
+
+# Environment variables
+.env
+.env.test
+
+# Allow environment configuration examples
+!.env.example
+!.env.test.example
+
+# Build output - Module 02
+/02-api-rest-nodejs/build/
+
+# TypeScript generated files - Module 02
 /02-api-rest-nodejs/src/**/*.js
 /02-api-rest-nodejs/src/**/*.js.map
 /02-api-rest-nodejs/src/**/*.d.ts
 /02-api-rest-nodejs/src/**/*.d.ts.map
 
-# Permitir o versionamento das declarações de tipos personalizadas
+# Allow custom TypeScript declaration files
 !/02-api-rest-nodejs/src/@types/**/*.d.ts
-
-# Banco de dados utilizado nos testes automatizados
-/02-api-rest-nodejs/db/test.db
-
-# Variáveis de ambiente utilizadas nos testes automatizados
-/02-api-rest-nodejs/.env.test
