@@ -6,3 +6,9 @@
 
 # Permitir o versionamento das declarações de tipos personalizadas
 !/02-api-rest-nodejs/src/@types/**/*.d.ts
+
+# Banco de dados utilizado nos testes automatizados
+/02-api-rest-nodejs/db/test.db
+
+# Variáveis de ambiente utilizadas nos testes automatizados
+/02-api-rest-nodejs/.env.test
