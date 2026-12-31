@@ -1,25 +1,3 @@
-# Dependencies
-node_modules/
-
-# Database files - Module 02
-/02-api-rest-nodejs/db/*.db
-
-# Environment variables
+node_modules
+build
 .env
-.env.test
-
-# Allow environment configuration examples
-!.env.example
-!.env.test.example
-
-# Build output - Module 02
-/02-api-rest-nodejs/build/
-
-# TypeScript generated files - Module 02
-/02-api-rest-nodejs/src/**/*.js
-/02-api-rest-nodejs/src/**/*.js.map
-/02-api-rest-nodejs/src/**/*.d.ts
-/02-api-rest-nodejs/src/**/*.d.ts.map
-
-# Allow custom TypeScript declaration files
-!/02-api-rest-nodejs/src/@types/**/*.d.ts
